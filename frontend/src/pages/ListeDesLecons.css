@@ -1,0 +1,523 @@
+
+/* ========================================
+   Main layout
+======================================== */
+
+.lessons-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.lessons-page {
+  flex: 1;
+  min-height: 0;
+  padding: 32px 0 48px;
+
+  background: linear-gradient(
+    120deg,
+    #F4F0FF 0%,
+    #F8FAFF 60%,
+    #EAF7F1 100%
+  );
+}
+
+.lessons-container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+
+/* ========================================
+   Zone 2 : Course header
+======================================== */
+
+.course-header {
+  padding: 22px 28px;
+  margin-bottom: 24px;
+
+  background: rgba(231, 224, 245, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 20px;
+
+  box-shadow: 0 8px 24px rgba(50, 40, 90, 0.06);
+  backdrop-filter: blur(16px);
+}
+
+.course-info h1 {
+  margin: 0 0 8px;
+
+  color: #202B43;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.course-info p {
+  margin: 0 0 12px;
+
+  color: #716C8B;
+  font-size: 15px;
+}
+
+
+/* ========================================
+   Course progress bar
+======================================== */
+
+.course-progress {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.progress-track {
+  flex: 1;
+  height: 18px;
+  overflow: hidden;
+
+  background: #D4D4D8;
+  border-radius: 999px;
+}
+
+.progress-fill {
+  height: 100%;
+
+  background: linear-gradient(
+    135deg,
+    #BFA5FA,
+    #9560F5
+  );
+
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.progress-label {
+  color: #202B43;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+
+/* ========================================
+   Zone 3 : Learning path
+   Shared background image
+======================================== */
+
+.learning-path {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 830px;
+  padding: 35px 30px;
+
+  background-image: url('/images/learning-path-bg.png');
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+
+  box-shadow:
+    0 8px 30px rgba(100, 80, 160, 0.08);
+}
+
+/* .learning-path {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 830px;
+  padding: 35px 30px;
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+
+  box-shadow: 0 8px 30px rgba(100, 80, 160, 0.08);
+}*/
+
+/* Background image */
+
+/*.learning-path::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background-image: url('/images/learning-path-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  filter: blur(1px);
+  transform: scale(1.02);
+} */
+
+
+/* ========================================
+   Lessons list
+======================================== */
+
+.lessons-list {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+}
+
+
+/* ========================================
+   Individual lesson
+======================================== */
+
+.lesson-node {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 145px;
+  padding: 15px 0 30px;
+
+  text-align: center;
+  border-radius: 16px;
+
+  background: transparent;
+
+  transition:
+    transform 0.25s ease,
+    background-color 0.25s ease;
+}
+
+/* Remove individual card background */
+
+.lesson-node::before {
+  display: none;
+}
+
+
+/* ========================================
+   Straight vertical connector
+======================================== */
+
+.lesson-node:not(:last-child)::after {
+  content: '';
+
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+
+  width: 2px;
+  height: 28px;
+
+  background: #BFC9D9;
+
+  transform: translateX(-50%);
+}
+
+
+/* ========================================
+   Lesson icons
+======================================== */
+
+.lesson-icon {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 46px;
+  height: 46px;
+  margin-bottom: 10px;
+
+  border-radius: 50%;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+/* Completed lesson */
+
+.lesson-node.completed {
+  cursor: pointer;
+}
+
+.lesson-node.completed .lesson-icon {
+  color: #078A4B;
+
+  background: #D8FBE8;
+  border: 1.5px solid #00A65A;
+}
+
+
+/* Current lesson */
+
+.lesson-node.current {
+  cursor: pointer;
+}
+
+.lesson-node.current .lesson-icon {
+  color: #FFFFFF;
+
+  background: linear-gradient(
+    135deg,
+    #B52AF5,
+    #8B16E8
+  );
+
+  box-shadow:
+    0 5px 12px rgba(149, 32, 240, 0.2);
+}
+
+
+/* Locked lesson */
+
+.lesson-node.locked {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.lesson-node.locked .lesson-icon {
+  color: #667085;
+
+  background: #F3F4F6;
+  border: 1px solid #D1D5DB;
+}
+
+
+/* ========================================
+   Lesson text
+======================================== */
+
+.lesson-content {
+  position: relative;
+  z-index: 2;
+}
+
+.lesson-content h2 {
+  margin: 0 0 3px;
+
+  color: #202B43;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.lesson-content p {
+  margin: 0;
+
+  color: #39445A;
+  font-size: 14px;
+}
+
+
+/* ========================================
+   Desktop hover effects
+======================================== */
+
+@media (hover: hover) and (pointer: fine) {
+
+  .lesson-node.completed:hover,
+  .lesson-node.current:hover {
+    transform: translateY(-3px);
+
+    background: rgba(255, 255, 255, 0.25);
+  }
+
+  .lesson-node.completed:hover .lesson-icon {
+    transform: scale(1.08);
+
+    box-shadow:
+      0 5px 14px rgba(0, 166, 90, 0.18);
+  }
+
+  .lesson-node.current:hover .lesson-icon {
+    transform: scale(1.1);
+
+    box-shadow:
+      0 6px 18px rgba(149, 32, 240, 0.3);
+  }
+}
+
+
+/* ========================================
+   Keyboard accessibility
+======================================== */
+
+.lesson-node:focus-visible {
+  outline: 3px solid #9560F5;
+  outline-offset: 4px;
+}
+
+
+/* ========================================
+   Responsive : Tablet
+======================================== */
+
+@media (max-width: 900px) {
+
+  .lessons-container {
+    width: calc(100% - 36px);
+  }
+
+  .learning-path {
+    padding: 28px 20px;
+  }
+}
+
+
+/* ========================================
+   Responsive : Mobile
+======================================== */
+
+@media (max-width: 600px) {
+
+  /* Main page */
+
+  .lessons-page {
+    padding: 24px 0 36px;
+  }
+
+  .lessons-container {
+    width: calc(100% - 28px);
+  }
+
+
+  /* Course header */
+
+  .course-header {
+    padding: 18px;
+    margin-bottom: 18px;
+  }
+
+  .course-info h1 {
+    font-size: 19px;
+  }
+
+  .course-info p {
+    font-size: 14px;
+  }
+
+
+  /* Progress bar */
+
+  .course-progress {
+    gap: 12px;
+  }
+
+  .progress-track {
+    height: 14px;
+  }
+
+  .progress-label {
+    font-size: 12px;
+  }
+
+
+  /* Learning path background */
+
+  /* .learning-path {
+    min-height: 700px;
+    padding: 24px 12px;
+
+    background-image: url('/images/learning-path-bg-mobile.png');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  } */
+   /* @media (max-width: 600px) {
+        .learning-path {
+            min-height: 800px;
+            padding: 24px 12px;
+        }
+
+        .learning-path::before {
+            background-image: url('/images/learning-path-bg-mobile.png');
+            background-size: 100% 100%;
+            background-position: center;
+
+            filter: blur(1px);
+        }
+    } */
+
+    @media (max-width: 600px) {
+        .learning-path {
+            background-image: url('/images/learning-path-bg-mobile.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    }
+
+  /* Lessons */
+
+  .lesson-node {
+    min-height: 135px;
+    padding: 12px 0 25px;
+  }
+
+
+  /* Icons */
+
+  .lesson-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+
+  /* Text */
+
+  .lesson-content h2 {
+    font-size: 15px;
+  }
+
+  .lesson-content p {
+    font-size: 13px;
+  }
+
+
+  /* Touch feedback */
+
+  .lesson-node.completed:active,
+  .lesson-node.current:active {
+    transform: scale(0.98);
+
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .lesson-node.completed:active .lesson-icon {
+    transform: scale(1.08);
+  }
+
+  .lesson-node.current:active .lesson-icon {
+    transform: scale(1.08);
+  }
+}
+
+
+/* ========================================
+   Accessibility : Reduced motion
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .lesson-node,
+  .lesson-icon,
+  .progress-fill {
+    transition: none;
+  }
+
+}
