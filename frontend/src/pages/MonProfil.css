@@ -1,0 +1,495 @@
+/* ========================================
+   MON PROFIL - PAGE
+======================================== */
+
+.profile-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  background: linear-gradient(
+    120deg,
+    #F4F0FF 0%,
+    #F8FAFF 60%,
+    #EAF7F1 100%
+  );
+
+  color: #243047;
+}
+
+.profile-main {
+  width: min(1120px, calc(100% - 48px));
+  margin: 40px auto 48px;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.profile-section-heading {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.profile-section-heading h1 {
+  margin: 0 0 8px;
+
+  color: #202b43;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.profile-section-heading p {
+  margin: 0;
+
+  color: #7a8091;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   PROFILE CARD
+======================================== */
+
+.profile-card {
+  padding: 28px 32px;
+
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+
+  box-shadow: 0 8px 28px rgba(48, 55, 85, 0.06);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ========================================
+   USER INFORMATION
+======================================== */
+
+.profile-user-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  margin-bottom: 25px;
+}
+
+.profile-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 50px;
+  height: 50px;
+
+  border-radius: 15px;
+
+  background: #EDE5FF;
+  color: #7C3AED;
+}
+
+.profile-user-info h2 {
+  margin: 0 0 4px;
+
+  color: #243047;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.profile-user-info p {
+  margin: 0;
+
+  color: #7A8091;
+  font-size: 13px;
+}
+
+/* ========================================
+   PROFILE FORM
+======================================== */
+
+.profile-form {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.profile-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  margin-bottom: 16px;
+}
+
+.profile-field label {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.profile-field input {
+  width: 100%;
+  min-height: 43px;
+  padding: 10px 14px;
+
+  box-sizing: border-box;
+
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+
+  background: rgba(255, 255, 255, 0.95);
+  color: #243047;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.profile-field input::placeholder {
+  color: #A0A5B1;
+}
+
+.profile-field input:focus {
+  border-color: #9B70EE;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.profile-field input[readonly] {
+  background: #F3F4F6;
+  color: #7A8091;
+  cursor: not-allowed;
+}
+
+.profile-email-note {
+  margin: -5px 0 16px;
+
+  color: #858B9A;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   SAVE BUTTON
+======================================== */
+
+.profile-form-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 21px;
+}
+
+.profile-save-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 43px;
+  padding: 11px 22px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: linear-gradient(
+    110deg,
+    #A879F2,
+    #7C3AED
+  );
+
+  color: #FFFFFF;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 13px rgba(124, 58, 237, 0.17);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.profile-save-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(124, 58, 237, 0.23);
+}
+
+.profile-feedback {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 12px;
+
+  color: #16834A;
+  font-size: 13px;
+}
+
+/* ========================================
+   SECURITY SECTION
+======================================== */
+
+.security-card {
+  padding: 22px 28px;
+
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+
+  box-shadow: 0 8px 28px rgba(48, 55, 85, 0.06);
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.security-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.security-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 46px;
+  height: 46px;
+
+  border-radius: 14px;
+
+  background: #DCEFE4;
+  color: #287D58;
+}
+
+.security-info h2 {
+  margin: 0 0 5px;
+
+  color: #243047;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.security-info p {
+  margin: 0;
+
+  color: #7A8091;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.password-toggle-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 42px;
+  margin: 18px auto 0;
+  padding: 10px 20px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: linear-gradient(
+    110deg,
+    #B99AF5,
+    #9560EA
+  );
+
+  color: #FFFFFF;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.password-toggle-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 13px rgba(124, 58, 237, 0.2);
+}
+
+/* ========================================
+   PASSWORD FORM
+======================================== */
+
+.password-form {
+  max-width: 600px;
+  margin: 24px auto 5px;
+  padding-top: 20px;
+
+  border-top: 1px solid #E9E7F0;
+}
+
+.password-form .profile-save-button {
+  margin-top: 4px;
+}
+
+.password-feedback {
+  margin: 10px 0;
+
+  color: #B42323;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   RESPONSIVE - TABLET
+======================================== */
+
+@media (max-width: 900px) {
+  .profile-main {
+    width: min(100% - 40px, 760px);
+    margin-top: 32px;
+  }
+
+  .profile-card {
+    padding: 25px;
+  }
+}
+
+/* ========================================
+   RESPONSIVE - MOBILE
+======================================== */
+
+@media (max-width: 640px) {
+  .profile-main {
+    width: calc(100% - 32px);
+    margin: 25px auto 32px;
+    gap: 20px;
+  }
+
+  .profile-section-heading {
+    margin-bottom: 16px;
+  }
+
+  .profile-section-heading h1 {
+    font-size: 23px;
+  }
+
+  .profile-section-heading p {
+    font-size: 13px;
+  }
+
+  .profile-card {
+    padding: 21px 17px;
+    border-radius: 16px;
+  }
+
+  .profile-user-info {
+    gap: 10px;
+    margin-bottom: 21px;
+  }
+
+  .profile-avatar {
+    width: 43px;
+    height: 43px;
+    border-radius: 13px;
+  }
+
+  .profile-user-info h2 {
+    font-size: 14px;
+  }
+
+  .profile-user-info p {
+    font-size: 11px;
+  }
+
+  .profile-field {
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .profile-field label {
+    font-size: 12px;
+  }
+
+  .profile-field input {
+    min-height: 42px;
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  .profile-email-note {
+    font-size: 11px;
+  }
+
+  .profile-save-button {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .security-card {
+    padding: 19px 17px;
+    border-radius: 16px;
+  }
+
+  .security-info {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .security-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+  }
+
+  .security-info h2 {
+    font-size: 14px;
+  }
+
+  .security-info p {
+    font-size: 12px;
+  }
+
+  .password-toggle-button {
+    width: 100%;
+    min-height: 42px;
+    margin-top: 16px;
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .password-form {
+    margin-top: 19px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .profile-field input,
+  .profile-save-button,
+  .password-toggle-button {
+    transition: none;
+  }
+}
