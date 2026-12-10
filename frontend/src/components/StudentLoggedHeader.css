@@ -1,0 +1,232 @@
+/* =========================
+   LOGGED HEADER - Desktop
+========================= */
+
+.logged-navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 72px;
+  padding: 12px max(24px, calc((100% - 1120px) / 2));
+  background: #FFFFFF;
+  border-bottom: 1px solid #E5E7EB;
+  box-sizing: border-box;
+}
+
+.logged-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logged-logo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: #2563EB;
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.logged-logo-wordmark {
+  display: inline-flex;
+  align-items: center;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.logged-logo-code {
+  color: #2563EB;
+}
+
+.logged-logo-learn {
+  color: #7C3AED;
+}
+
+.logged-logo-way {
+  color: #059669;
+}
+
+.logged-header-menu {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.logged-navigation {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.logged-nav-link {
+  padding: 10px 0;
+  color: #667085;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.logged-nav-link:hover,
+.logged-nav-link.active {
+  color: #7C3AED;
+}
+
+.logged-header-actions {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.logged-logout-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 20px;
+  border: 1px solid #DDD6FE;
+  border-radius: 10px;
+  color: #6D28D9;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.logged-logout-button:hover {
+  background: #F5F0FF;
+}
+
+.logged-menu-toggle {
+  display: none;
+}
+
+/* =========================
+   LOGGED HEADER - Tablet
+========================= */
+
+@media (max-width: 900px) {
+  .logged-header-menu {
+    gap: 20px;
+  }
+
+  .logged-navigation {
+    gap: 16px;
+  }
+
+  .logged-logo-wordmark {
+    font-size: 21px;
+  }
+
+  .logged-logout-button {
+    padding: 10px 12px;
+  }
+}
+
+/* =========================
+   LOGGED HEADER - Mobile
+========================= */
+
+@media (max-width: 640px) {
+  .logged-navbar {
+    position: relative;
+    width: 100%;
+    min-height: 64px;
+    padding: 12px 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logged-logo {
+    gap: 8px;
+  }
+
+  .logged-logo-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    font-size: 15px;
+  }
+
+  .logged-logo-wordmark {
+    font-size: 20px;
+    letter-spacing: -0.8px;
+  }
+
+  .logged-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    flex-shrink: 0;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #243047;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .logged-header-menu {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    gap: 16px;
+    padding: 12px 0 4px;
+  }
+
+  .logged-header-menu.is-open {
+    display: flex;
+  }
+
+  .logged-navigation {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .logged-nav-link {
+    display: block;
+    width: 100%;
+    padding: 4px 0;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .logged-header-actions {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .logged-logout-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 180px;
+    min-height: 42px;
+    padding: 10px;
+    box-sizing: border-box;
+    font-size: 14px;
+  }
+}
