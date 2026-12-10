@@ -1,0 +1,157 @@
+/* =========================================
+   Student Inscription Header
+========================================= */
+
+.inscription-navbar {
+  width: 100%;
+  min-height: 76px;
+  background: rgba(255, 255, 255, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  position: relative;
+  z-index: 100;
+}
+
+.inscription-header-container {
+  max-width: 1180px;
+  min-height: 76px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Logo */
+
+.inscription-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.inscription-logo-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563EB, #7C3AED);
+  color: white;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.inscription-logo-wordmark {
+  display: flex;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.inscription-logo-code {
+  color: #2563EB;
+}
+
+.inscription-logo-learn {
+  color: #7C3AED;
+}
+
+.inscription-logo-way {
+  color: #059669;
+}
+
+/* Navigation */
+
+.inscription-navigation {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.inscription-navigation a {
+  color: #667085;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.inscription-navigation a:hover {
+  color: #7C3AED;
+}
+
+.inscription-navigation .inscription-login-link {
+  color: #7C3AED;
+  font-weight: 650;
+}
+
+/* Mobile menu button */
+
+.inscription-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(124, 58, 237, 0.08);
+  color: #7C3AED;
+  cursor: pointer;
+}
+
+/* =========================================
+   Responsive
+========================================= */
+
+@media (max-width: 768px) {
+  .inscription-header-container {
+    padding: 0 20px;
+  }
+
+  .inscription-menu-toggle {
+    display: flex;
+  }
+
+  .inscription-header-menu {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid #E5E7EB;
+    box-shadow: 0 12px 25px rgba(65, 48, 110, 0.08);
+  }
+
+  .inscription-header-menu.is-open {
+    display: block;
+  }
+
+  .inscription-navigation {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .inscription-navigation a {
+    padding: 14px 10px;
+    border-bottom: 1px solid #F0EDF7;
+  }
+}
+
+@media (max-width: 480px) {
+  .inscription-logo-wordmark {
+    font-size: 19px;
+  }
+
+  .inscription-logo-icon {
+    width: 38px;
+    height: 38px;
+  }
+}
