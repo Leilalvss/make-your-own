@@ -1,15 +1,16 @@
 
 import { useState } from 'react';
 import './Header.css';
+import { Link } from 'react-router-dom';
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="navbar">
-      <a
+      <Link
         className="logo"
-        href="#accueil"
+        to="/"
         aria-label="CodeLearnWay, accueil"
       >
         <span className="logo-icon" aria-hidden="true">
@@ -21,7 +22,7 @@ function Header() {
           <span className="logo-learn">Learn</span>
           <span className="logo-way">Way</span>
         </span>
-      </a>
+      </Link>
 
       <button
         className="menu-toggle"
@@ -60,13 +61,13 @@ function Header() {
         </nav>
 
         <div className="header-actions">
-          <a
+          <Link
             className="signup-button"
-            href="#inscription"
+            to="/register"
             onClick={() => setMenuOpen(false)}
           >
             Inscription
-          </a>
+          </Link>
 
           <a
             className="login-button"

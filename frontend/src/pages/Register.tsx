@@ -1,7 +1,9 @@
-
 import "./Register.css";
 import { useState } from "react";
 import { UserRound, Mail, LockKeyhole, Eye, EyeOff } from "lucide-react";
+import type { FormEvent } from "react";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 
 function Register() {
     const [firstName, setFirstName] = useState("");
@@ -13,7 +15,7 @@ const [error, setError] = useState("");
 const [showPassword, setShowPassword] = useState(false);
 const [showConfirmPassword, setShowConfirmPassword] = useState(false);
  
-function handleSubmit(e) {
+function handleSubmit(e: FormEvent<HTMLFormElement>) {
   e.preventDefault();
   setError("");
 
@@ -45,6 +47,9 @@ function handleSubmit(e) {
 }
 
 return (
+    <>
+  <Header />
+
   <div className="register-page">
     <div className="register-content">
 
@@ -152,6 +157,9 @@ return (
 </form>
     </div> 
   </div>   
+
+  <Footer />
+  </>
 );
 }
 
