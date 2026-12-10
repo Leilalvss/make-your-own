@@ -1,0 +1,356 @@
+/* =========================================
+   Modifier Mot de Passe - General
+========================================= */
+
+.password-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: #202b43;
+  font-family: Arial, sans-serif;
+
+  background: linear-gradient(
+    120deg,
+    #F4F0FF 0%,
+    #F8FAFF 60%,
+    #EAF7F1 100%
+  );
+}
+
+.password-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   Zone 2 - Password Form
+========================================= */
+
+.password-container {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 390px;
+  padding: 36px 44px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(231, 224, 245, 0.75)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 10px 30px rgba(124, 58, 237, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.password-container::after {
+  content: "";
+  position: absolute;
+
+  width: 200px;
+  height: 200px;
+  right: -60px;
+  top: -110px;
+
+  background: rgba(167, 139, 250, 0.20);
+  filter: blur(40px);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.password-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   Form Heading
+========================================= */
+
+.password-page-title {
+  margin: 0 0 30px;
+
+  color: #202b43;
+  font-size: 21px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* =========================================
+   Password Form
+========================================= */
+
+.password-form {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.password-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-bottom: 16px;
+}
+
+.password-field label {
+  color: #202b43;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.password-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 15px;
+
+  color: #202b43;
+  background: rgba(255, 255, 255, 0.85);
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+  outline: none;
+
+  box-shadow:
+    0 3px 12px rgba(65, 48, 110, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  box-sizing: border-box;
+
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.password-field input:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.password-field input:focus {
+  border-color: #A78BFA;
+
+  box-shadow:
+    0 0 0 3px rgba(139, 92, 246, 0.12),
+    0 4px 14px rgba(124, 58, 237, 0.06);
+}
+
+.password-field input::placeholder {
+  color: #9893AA;
+  font-size: 13px;
+}
+
+/* =========================================
+   Security Information
+========================================= */
+
+.password-security-info {
+  margin: 2px 0 22px;
+
+  color: #716c8b;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.password-message {
+  margin: 0 0 18px;
+  padding: 11px 14px;
+
+  color: #6D28D9;
+  background: rgba(237, 233, 254, 0.75);
+
+  border: 1px solid rgba(196, 181, 253, 0.5);
+  border-radius: 10px;
+
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* =========================================
+   Form Actions
+========================================= */
+
+.password-form-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.password-submit-button,
+.password-cancel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 250px;
+  min-height: 42px;
+  padding: 10px 18px;
+
+  border: none;
+  border-radius: 12px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Main button */
+
+.password-submit-button {
+  color: #FFFFFF;
+
+  background: linear-gradient(
+    135deg,
+    #9560F5,
+    #7435E8
+  );
+
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.20);
+}
+
+.password-submit-button:hover {
+  background: linear-gradient(
+    135deg,
+    #8548EC,
+    #6425D1
+  );
+
+  box-shadow: 0 7px 18px rgba(124, 58, 237, 0.30);
+  transform: translateY(-2px);
+}
+
+/* Cancel button */
+
+.password-cancel-button {
+  color: #6D28D9;
+
+  background: rgba(237, 233, 254, 0.85);
+  border: 1px solid rgba(196, 181, 253, 0.45);
+}
+
+.password-cancel-button:hover {
+  background: rgba(221, 214, 254, 0.95);
+  transform: translateY(-2px);
+}
+
+.password-submit-button:active,
+.password-cancel-button:active {
+  transform: translateY(0);
+}
+
+.password-submit-button:focus-visible,
+.password-cancel-button:focus-visible {
+  outline: 3px solid #C4B5FD;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   Responsive - Tablet
+========================================= */
+
+@media (max-width: 900px) {
+  .password-main {
+    padding: 32px 24px 48px;
+  }
+
+  .password-container {
+    padding: 32px;
+  }
+}
+
+/* =========================================
+   Responsive - Mobile
+========================================= */
+
+@media (max-width: 640px) {
+  .password-main {
+    padding: 24px 16px 40px;
+  }
+
+  .password-container {
+    justify-content: flex-start;
+    min-height: auto;
+    padding: 26px 18px 30px;
+    border-radius: 18px;
+  }
+
+  .password-page-title {
+    margin-bottom: 24px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .password-field {
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+
+  .password-field label {
+    font-size: 13px;
+  }
+
+  .password-field input {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .password-security-info {
+    margin-bottom: 20px;
+    font-size: 12px;
+  }
+
+  .password-form-actions {
+    gap: 14px;
+  }
+
+  .password-submit-button,
+  .password-cancel-button {
+    width: 100%;
+    max-width: 240px;
+    min-height: 44px;
+  }
+}
+
+/* =========================================
+   Accessibility - Reduced motion
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .password-field input,
+  .password-submit-button,
+  .password-cancel-button {
+    transition: none;
+  }
+}
