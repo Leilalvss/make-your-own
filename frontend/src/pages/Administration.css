@@ -1,0 +1,454 @@
+/* =========================================
+   Administration Page - General
+========================================= */
+
+.admin-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  background: linear-gradient(
+    120deg,
+    #F4F0FF 0%,
+    #F8FAFF 60%,
+    #EAF7F1 100%
+  );
+}
+
+/* =========================================
+   Main Layout
+========================================= */
+
+.admin-main {
+  width: 100%;
+  max-width: 1180px;
+  flex: 1;
+
+  margin: 0 auto;
+  padding: 36px 24px 48px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* =========================================
+   Shared Section Heading
+========================================= */
+
+.admin-section-heading {
+  margin-bottom: 16px;
+}
+
+.admin-section-heading h1,
+.admin-section-heading h2 {
+  margin: 0 0 6px;
+
+  color: #202B43;
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.4px;
+}
+
+.admin-section-heading p {
+  margin: 0;
+
+  color: #716C8B;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   Zone 2 - Overview
+========================================= */
+
+.admin-overview {
+  padding: 26px 30px 28px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(244, 240, 255, 0.82) 55%,
+    rgba(235, 243, 255, 0.82) 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 8px 30px rgba(65, 48, 110, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Statistics Layout */
+
+.admin-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Statistics Cards */
+
+.admin-stat-card {
+  min-height: 105px;
+  padding: 14px 20px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
+
+  box-shadow:
+    0 4px 12px rgba(65, 48, 110, 0.025),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.admin-stat-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 8px 18px rgba(65, 48, 110, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.admin-stat-card strong {
+  color: #202B43;
+  font-size: 22px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.admin-stat-card span {
+  color: #344054;
+  font-size: 13px;
+  font-weight: 550;
+}
+
+/* Statistics - Light Pastel Gradients */
+
+.admin-stat-blue {
+  color: #426A91;
+
+  background: linear-gradient(
+    120deg,
+    #DFEFFA 0%,
+    #D2E6F5 100%
+  );
+}
+
+.admin-stat-green {
+  color: #34785C;
+
+  background: linear-gradient(
+    120deg,
+    #E1F4E9 0%,
+    #D2ECDD 100%
+  );
+}
+
+.admin-stat-purple {
+  color: #7C3AED;
+
+  background: linear-gradient(
+    120deg,
+    #ECE4FC 0%,
+    #DED1F8 100%
+  );
+}
+
+/* =========================================
+   Zone 3 - Content Management
+========================================= */
+
+.admin-content-management {
+  padding: 26px 30px 28px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(244, 240, 255, 0.82) 50%,
+    rgba(234, 247, 241, 0.82) 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 8px 30px rgba(65, 48, 110, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* Content List */
+
+.admin-content-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Content Cards */
+
+.admin-content-card {
+  min-height: 90px;
+  padding: 16px 20px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 12px;
+
+  box-shadow:
+    0 3px 10px rgba(65, 48, 110, 0.025),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.admin-content-card:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 7px 18px rgba(65, 48, 110, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Content Cards - Light Pastel Gradients */
+
+.admin-content-blue {
+  background: linear-gradient(
+    120deg,
+    #DFEFFA 0%,
+    #D2E6F5 100%
+  );
+}
+
+.admin-content-green {
+  background: linear-gradient(
+    120deg,
+    #E1F4E9 0%,
+    #D2ECDD 100%
+  );
+}
+
+.admin-content-purple {
+  background: linear-gradient(
+    120deg,
+    #ECE4FC 0%,
+    #DED1F8 100%
+  );
+}
+
+/* =========================================
+   Content Card Information
+========================================= */
+
+.admin-content-card-info {
+  min-width: 0;
+}
+
+.admin-content-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.admin-content-title h3 {
+  margin: 0;
+
+  color: #263449;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.admin-content-card-info p {
+  margin: 4px 0 5px;
+
+  color: #667085;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   Add Link
+========================================= */
+
+.admin-add-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+
+  color: #202B43;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: color 0.2s ease;
+}
+
+.admin-add-link:hover {
+  color: #7C3AED;
+}
+
+/* =========================================
+   Arrow
+========================================= */
+
+.admin-content-arrow {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #344054;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 10px;
+
+  opacity: 0;
+  transform: translateX(-4px);
+
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.admin-content-card:hover .admin-content-arrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* =========================================
+   Responsive - Tablet
+========================================= */
+
+@media (max-width: 900px) {
+  .admin-main {
+    padding: 30px 22px 40px;
+  }
+
+  .admin-overview,
+  .admin-content-management {
+    padding: 24px;
+  }
+
+  .admin-statistics {
+    gap: 14px;
+  }
+}
+
+/* =========================================
+   Responsive - Mobile
+========================================= */
+
+@media (max-width: 640px) {
+  .admin-main {
+    padding: 22px 16px 32px;
+    gap: 20px;
+  }
+
+  .admin-overview,
+  .admin-content-management {
+    padding: 20px 16px;
+    border-radius: 17px;
+  }
+
+  .admin-section-heading h1,
+  .admin-section-heading h2 {
+    font-size: 19px;
+  }
+
+  .admin-section-heading p {
+    font-size: 13px;
+  }
+
+  .admin-statistics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .admin-stat-card {
+    min-height: 92px;
+    padding: 12px 8px;
+  }
+
+  .admin-stat-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .admin-content-list {
+    gap: 12px;
+  }
+
+  .admin-content-card {
+    min-height: 100px;
+    padding: 14px;
+  }
+
+  .admin-content-title h3 {
+    font-size: 14px;
+  }
+
+  .admin-content-card-info p {
+    font-size: 12px;
+  }
+
+  .admin-add-link {
+    font-size: 12px;
+  }
+
+  .admin-content-arrow {
+    width: 30px;
+    height: 30px;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================
+   Responsive - Small Mobile
+========================================= */
+
+@media (max-width: 380px) {
+  .admin-statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-stat-card:last-child {
+    grid-column: auto;
+  }
+}
+
+/* =========================================
+   Reduced Motion
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .admin-stat-card,
+  .admin-content-card,
+  .admin-content-arrow,
+  .admin-add-link {
+    transition: none;
+  }
+}
