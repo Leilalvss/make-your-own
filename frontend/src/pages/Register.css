@@ -351,7 +351,56 @@
   }
 }
 
+.register-page .register-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 24px 0;
+}
 
+.register-page .register-divider span {
+    flex: 1;
+    height: 1px;
+    background-color: #E5E7EB;
+}
+
+.register-page .register-divider p {
+    margin: 0;
+    color: #667085;
+    font-size: 16px;
+}
+
+.register-page .register-login {
+    margin: 0;
+    text-align: center;
+    color: #667085;
+    font-size: 16px;
+}
+
+.register-page .register-login a {
+    color: #7C3AED;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-page .register-login a:hover {
+    text-decoration: underline;
+}
+
+.register-page .register-login a:focus-visible {
+    outline: 2px solid #7C3AED;
+    outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+    .register-page .register-login {
+        font-size: 14px;
+    }
+
+    .register-page .register-divider {
+        margin: 20px 0;
+    }
+}
 
 
 

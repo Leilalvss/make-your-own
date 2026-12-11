@@ -69,13 +69,13 @@ function Header() {
             Inscription
           </Link>
 
-          <a
-            className="login-button"
-            href="#connexion"
-            onClick={() => setMenuOpen(false)}
-          >
-            Connexion
-          </a>
+          <Link
+    className="login-button"
+    to="/login"
+    onClick={() => setMenuOpen(false)}
+>
+    Connexion
+</Link>
         </div>
       </div>
     </header>

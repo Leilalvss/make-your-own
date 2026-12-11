@@ -4,6 +4,7 @@ import { UserRound, Mail, LockKeyhole, Eye, EyeOff } from "lucide-react";
 import type { FormEvent } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { Link } from "react-router-dom";
 
 function Register() {
     const [firstName, setFirstName] = useState("");
@@ -155,6 +156,18 @@ return (
     S'inscrire
   </button>
 </form>
+
+<div className="register-divider">
+    <span></span>
+    <p>ou</p>
+    <span></span>
+</div>
+
+<p className="register-login">
+    Déjà un compte ?{" "}
+    <Link to="/login">Se connecter</Link>
+</p>
+
     </div> 
   </div>   
 
