@@ -1,0 +1,397 @@
+/* =========================================
+   PAGE
+========================================= */
+
+.modifier-parcours-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  color: #202b43;
+  font-family: Arial, sans-serif;
+
+  background: linear-gradient(
+    120deg,
+    #F4F0FF 0%,
+    #F8FAFF 60%,
+    #EAF7F1 100%
+  );
+}
+
+/* =========================================
+   MAIN
+========================================= */
+
+.modifier-parcours-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 24px 48px;
+  box-sizing: border-box;
+}
+
+.modifier-parcours-container {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  min-height: calc(100vh - 280px);
+  padding: 36px 48px;
+  box-sizing: border-box;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(231, 224, 245, 0.75)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 10px 30px rgba(124, 58, 237, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.modifier-parcours-container::after {
+  content: "";
+  position: absolute;
+
+  width: 200px;
+  height: 200px;
+  right: -60px;
+  top: -110px;
+
+  background: rgba(167, 139, 250, 0.20);
+  filter: blur(40px);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.modifier-parcours-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.modifier-parcours-heading {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto 30px;
+}
+
+.modifier-parcours-heading h1 {
+  margin: 0 0 6px;
+
+  color: #202b43;
+  font-size: 25px;
+  font-weight: 750;
+  letter-spacing: -0.5px;
+}
+
+.modifier-parcours-heading p {
+  margin: 0 0 8px;
+
+  color: #716c8b;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.modifier-parcours-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #51466F;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.modifier-parcours-back:hover {
+  color: #7C3AED;
+  transform: translateX(-3px);
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.modifier-parcours-form {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.modifier-parcours-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  margin-bottom: 20px;
+}
+
+.modifier-parcours-field label {
+  color: #202b43;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modifier-parcours-field input,
+.modifier-parcours-field textarea {
+  width: 100%;
+  padding: 12px 16px;
+
+  color: #202b43;
+  background: rgba(255, 255, 255, 0.85);
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+  outline: none;
+
+  box-shadow:
+    0 3px 12px rgba(65, 48, 110, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  box-sizing: border-box;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.modifier-parcours-field input {
+  min-height: 46px;
+}
+
+.modifier-parcours-field textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+.modifier-parcours-field input:hover,
+.modifier-parcours-field textarea:hover {
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.modifier-parcours-field input:focus,
+.modifier-parcours-field textarea:focus {
+  border-color: #A78BFA;
+
+  box-shadow:
+    0 0 0 3px rgba(139, 92, 246, 0.12),
+    0 4px 14px rgba(124, 58, 237, 0.06);
+}
+
+/* =========================================
+   FORM ACTIONS
+========================================= */
+
+.modifier-parcours-actions {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+
+  margin-top: 10px;
+}
+
+.modifier-parcours-submit,
+.modifier-parcours-cancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 250px;
+  min-height: 46px;
+  padding: 10px 18px;
+
+  border: none;
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Enregistrer les modifications */
+
+.modifier-parcours-submit {
+  color: #FFFFFF;
+
+  background: linear-gradient(
+    135deg,
+    #9560F5,
+    #7435E8
+  );
+
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.20);
+}
+
+.modifier-parcours-submit:hover {
+  background: linear-gradient(
+    135deg,
+    #8548EC,
+    #6425D1
+  );
+
+  box-shadow: 0 7px 18px rgba(124, 58, 237, 0.30);
+  transform: translateY(-2px);
+}
+
+/* Annuler */
+
+.modifier-parcours-cancel {
+  color: #6D28D9;
+
+  background: rgba(237, 233, 254, 0.85);
+  border: 1px solid rgba(196, 181, 253, 0.45);
+}
+
+.modifier-parcours-cancel:hover {
+  background: rgba(221, 214, 254, 0.95);
+  transform: translateY(-2px);
+}
+
+/* Active & Focus */
+
+.modifier-parcours-submit:active,
+.modifier-parcours-cancel:active {
+  transform: translateY(0);
+}
+
+.modifier-parcours-submit:focus-visible,
+.modifier-parcours-cancel:focus-visible {
+  outline: 3px solid #C4B5FD;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .modifier-parcours-main {
+    padding: 32px 24px 48px;
+  }
+
+  .modifier-parcours-container {
+    padding: 32px;
+  }
+
+  .modifier-parcours-actions {
+    gap: 24px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .modifier-parcours-main {
+    padding: 24px 16px 40px;
+  }
+
+  .modifier-parcours-container {
+    justify-content: flex-start;
+    min-height: calc(100vh - 200px);
+    padding: 26px 18px 30px;
+
+    border-radius: 18px;
+  }
+
+  .modifier-parcours-heading {
+    margin-bottom: 24px;
+  }
+
+  .modifier-parcours-heading h1 {
+    font-size: 19px;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .modifier-parcours-heading p {
+    font-size: 13px;
+    text-align: center;
+  }
+
+  .modifier-parcours-field {
+    gap: 7px;
+    margin-bottom: 16px;
+  }
+
+  .modifier-parcours-field label {
+    font-size: 13px;
+  }
+
+  .modifier-parcours-field input {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .modifier-parcours-field textarea {
+    min-height: 105px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .modifier-parcours-actions {
+    flex-direction: column;
+    gap: 14px;
+
+    margin-top: 22px;
+  }
+
+  .modifier-parcours-submit,
+  .modifier-parcours-cancel {
+    width: 100%;
+    max-width: 240px;
+    min-height: 44px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .modifier-parcours-back,
+  .modifier-parcours-field input,
+  .modifier-parcours-field textarea,
+  .modifier-parcours-submit,
+  .modifier-parcours-cancel {
+    transition: none;
+  }
+}
