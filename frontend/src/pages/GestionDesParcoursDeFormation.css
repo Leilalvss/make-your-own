@@ -4,8 +4,12 @@
 
 .gestion-parcours-page {
   min-height: 100vh;
+  min-height: 100dvh;
+
   display: flex;
   flex-direction: column;
+
+  color: #202B43;
 
   background: linear-gradient(
     120deg,
@@ -29,13 +33,16 @@
 
   display: flex;
   flex-direction: column;
+
+  box-sizing: border-box;
 }
 
 /* =========================================
-   Main Container
+   Main Container - Outer Card
 ========================================= */
 
 .gestion-parcours-container {
+  width: 100%;
   padding: 26px 30px 30px;
 
   background: linear-gradient(
@@ -54,6 +61,8 @@
   box-shadow:
     0 8px 30px rgba(65, 48, 110, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  box-sizing: border-box;
 }
 
 /* =========================================
@@ -81,7 +90,9 @@
   line-height: 1.5;
 }
 
-/* Back to Administration */
+/* =========================================
+   Back to Administration
+========================================= */
 
 .gestion-parcours-back {
   display: inline-flex;
@@ -103,17 +114,41 @@
   transform: translateX(-3px);
 }
 
+.gestion-parcours-back:focus-visible {
+  outline: 2px solid #A78BFA;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 /* =========================================
-   Parcours List Section
+   Parcours List Section - Inner Card
 ========================================= */
 
 .gestion-parcours-list-section {
   display: flex;
   flex-direction: column;
   gap: 14px;
+
+  padding: 22px 20px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(231, 224, 245, 0.88) 0%,
+    rgba(226, 232, 250, 0.85) 55%,
+    rgba(220, 239, 228, 0.82) 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+
+  box-shadow:
+    0 5px 18px rgba(65, 48, 110, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-/* List Header */
+/* =========================================
+   List Header
+========================================= */
 
 .gestion-parcours-list-header {
   display: flex;
@@ -130,7 +165,9 @@
   font-weight: 700;
 }
 
-/* Add Button */
+/* =========================================
+   Add Button
+========================================= */
 
 .gestion-parcours-add-button {
   display: inline-flex;
@@ -151,12 +188,17 @@
   font-weight: 700;
   text-decoration: none;
 
-  transition: background 0.2s, transform 0.2s;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .gestion-parcours-add-button:hover {
   transform: translateY(-2px);
   background: #6D28D9;
+
+  box-shadow: 0 9px 22px rgba(124, 58, 237, 0.22);
 }
 
 .gestion-parcours-add-button:focus-visible {
@@ -165,7 +207,7 @@
 }
 
 /* =========================================
-   Parcours Cards
+   Parcours List
 ========================================= */
 
 .gestion-parcours-list {
@@ -173,6 +215,10 @@
   flex-direction: column;
   gap: 12px;
 }
+
+/* =========================================
+   Parcours Cards
+========================================= */
 
 .gestion-parcours-card {
   min-height: 76px;
@@ -210,7 +256,9 @@
   box-shadow: 0 4px 12px rgba(65, 48, 110, 0.05);
 }
 
-/* Card Information */
+/* =========================================
+   Card Information
+========================================= */
 
 .gestion-parcours-card-info {
   min-width: 0;
@@ -241,6 +289,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+
   flex-shrink: 0;
 }
 
@@ -264,6 +313,8 @@
     transform 0.2s ease;
 }
 
+/* Edit */
+
 .gestion-parcours-edit {
   color: #7B8494;
   text-decoration: none;
@@ -274,6 +325,8 @@
   transform: scale(1.1);
 }
 
+/* Delete */
+
 .gestion-parcours-delete {
   color: #D94B5B;
 }
@@ -283,7 +336,18 @@
   transform: scale(1.1);
 }
 
-/* Empty State */
+/* Focus */
+
+.gestion-parcours-edit:focus-visible,
+.gestion-parcours-delete:focus-visible {
+  outline: 2px solid #A78BFA;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+/* =========================================
+   Empty State
+========================================= */
 
 .gestion-parcours-empty {
   padding: 24px 16px;
@@ -313,6 +377,10 @@
 
   .gestion-parcours-heading {
     margin-bottom: 30px;
+  }
+
+  .gestion-parcours-list-section {
+    padding: 20px 16px;
   }
 }
 
@@ -349,6 +417,9 @@
 
   .gestion-parcours-list-section {
     gap: 12px;
+    padding: 16px 12px;
+
+    border-radius: 12px;
   }
 
   .gestion-parcours-list-header {
