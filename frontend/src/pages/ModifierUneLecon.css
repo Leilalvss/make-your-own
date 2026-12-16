@@ -1,0 +1,440 @@
+/* =========================================
+   PAGE
+========================================= */
+
+.modifier-lecon-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  color: #243047;
+  font-family: Arial, sans-serif;
+
+  background: linear-gradient(
+    120deg,
+    #F4F0FF 0%,
+    #F8FAFF 60%,
+    #EAF7F1 100%
+  );
+}
+
+/* =========================================
+   MAIN
+========================================= */
+
+.modifier-lecon-main {
+  width: 100%;
+  flex: 1;
+
+  padding: 36px 24px 48px;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* =========================================
+   OUTER CARD
+========================================= */
+
+.modifier-lecon-container {
+  width: 100%;
+  max-width: 1180px;
+
+  min-height: calc(100vh - 280px);
+
+  padding: 36px 48px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.85),
+    rgba(231, 224, 245, 0.75)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 22px;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 10px 30px rgba(124, 58, 237, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.modifier-lecon-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modifier-lecon-heading h1 {
+  margin: 0;
+
+  color: #243047;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.modifier-lecon-heading p {
+  margin: 0;
+
+  color: #737D90;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.modifier-lecon-back {
+  width: fit-content;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0;
+
+  color: #4B5870;
+  font-size: 14px;
+  font-weight: 500;
+
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.modifier-lecon-back span {
+  font-size: 19px;
+  line-height: 1;
+}
+
+.modifier-lecon-back:hover {
+  color: #8B5CF6;
+}
+
+/* =========================================
+   INNER CARD
+========================================= */
+
+.modifier-lecon-form-card {
+  width: 100%;
+
+  padding: 26px 28px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(231, 224, 245, 0.88) 0%,
+    rgba(226, 232, 250, 0.85) 55%,
+    rgba(220, 239, 228, 0.82) 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+
+  box-shadow:
+    0 5px 18px rgba(65, 48, 110, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   FORM
+========================================= */
+
+.modifier-lecon-form {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modifier-lecon-field {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.modifier-lecon-field label {
+  color: #34415B;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modifier-lecon-field input,
+.modifier-lecon-field select,
+.modifier-lecon-field textarea {
+  width: 100%;
+  padding: 12px 16px;
+
+  color: #34415B;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+
+  background: rgba(255, 255, 255, 0.88);
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 10px;
+
+  outline: none;
+  box-sizing: border-box;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.modifier-lecon-field input,
+.modifier-lecon-field select {
+  min-height: 46px;
+}
+
+.modifier-lecon-field textarea {
+  min-height: 100px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.modifier-lecon-field input::placeholder,
+.modifier-lecon-field textarea::placeholder {
+  color: #A0A8B6;
+}
+
+.modifier-lecon-field input:focus,
+.modifier-lecon-field select:focus,
+.modifier-lecon-field textarea:focus {
+  background: #FFFFFF;
+  border-color: rgba(139, 92, 246, 0.55);
+
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+/* =========================================
+   CODE EDITOR
+========================================= */
+
+.modifier-lecon-field .modifier-lecon-code-editor {
+  min-height: 90px;
+
+  padding: 13px 16px;
+
+  color: #E8EDF7;
+  font-family: "Courier New", monospace;
+  font-size: 13px;
+  line-height: 1.6;
+
+  background: #202B3B;
+
+  border: 1px solid rgba(32, 43, 59, 0.2);
+  border-radius: 10px;
+}
+
+.modifier-lecon-field .modifier-lecon-code-editor::placeholder {
+  color: #AAB4C5;
+}
+
+.modifier-lecon-field .modifier-lecon-code-editor:focus {
+  background: #202B3B;
+  border-color: #A78BFA;
+
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.modifier-lecon-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+
+  margin-top: 8px;
+}
+
+.modifier-lecon-actions button {
+  min-width: 220px;
+  min-height: 46px;
+
+  padding: 12px 22px;
+
+  color: #30254B;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+
+  border: 1px solid transparent;
+  border-radius: 11px;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.modifier-lecon-save-button {
+  background: linear-gradient(
+    135deg,
+    #D7C2FF 0%,
+    #C8AEFA 100%
+  );
+
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.12);
+}
+
+.modifier-lecon-save-button:hover {
+  background: linear-gradient(
+    135deg,
+    #CDB3FF 0%,
+    #B99AF3 100%
+  );
+
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(139, 92, 246, 0.2);
+}
+
+.modifier-lecon-cancel-button {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 255, 255, 0.9) !important;
+
+  box-shadow: 0 4px 12px rgba(65, 48, 110, 0.04);
+}
+
+.modifier-lecon-cancel-button:hover {
+  background: rgba(255, 255, 255, 0.95);
+
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(65, 48, 110, 0.08);
+}
+
+.modifier-lecon-actions button:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .modifier-lecon-main {
+    padding: 30px 22px 40px;
+  }
+
+  .modifier-lecon-container {
+    padding: 28px 24px;
+  }
+
+  .modifier-lecon-form-card {
+    padding: 22px 20px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .modifier-lecon-main {
+    padding: 22px 16px 32px;
+  }
+
+  .modifier-lecon-container {
+    min-height: auto;
+
+    padding: 20px 14px;
+
+    gap: 16px;
+    border-radius: 18px;
+  }
+
+  .modifier-lecon-heading h1 {
+    font-size: 21px;
+  }
+
+  .modifier-lecon-heading p {
+    font-size: 13px;
+  }
+
+  .modifier-lecon-form-card {
+    padding: 16px 12px;
+    border-radius: 12px;
+  }
+
+  .modifier-lecon-form {
+    gap: 13px;
+  }
+
+  .modifier-lecon-field label {
+    font-size: 13px;
+  }
+
+  .modifier-lecon-field input,
+  .modifier-lecon-field select,
+  .modifier-lecon-field textarea {
+    padding: 11px 12px;
+    font-size: 13px;
+  }
+
+  .modifier-lecon-field input,
+  .modifier-lecon-field select {
+    min-height: 42px;
+  }
+
+  .modifier-lecon-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .modifier-lecon-actions button {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .modifier-lecon-main {
+    padding: 18px 12px 26px;
+  }
+
+  .modifier-lecon-container {
+    padding: 18px 12px;
+  }
+
+  .modifier-lecon-heading h1 {
+    font-size: 19px;
+  }
+
+  .modifier-lecon-form-card {
+    padding: 14px 10px;
+  }
+
+  .modifier-lecon-actions button {
+    font-size: 13px;
+  }
+}
