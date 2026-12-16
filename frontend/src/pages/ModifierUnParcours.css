@@ -5,9 +5,11 @@
 .modifier-parcours-page {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
 
-  color: #202b43;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  color: #202B43;
   font-family: Arial, sans-serif;
 
   background: linear-gradient(
@@ -19,17 +21,24 @@
 }
 
 /* =========================================
-   MAIN
+   MAIN LAYOUT
 ========================================= */
 
 .modifier-parcours-main {
   flex: 1;
+
   width: 100%;
   max-width: 1180px;
+
   margin: 0 auto;
   padding: 36px 24px 48px;
+
   box-sizing: border-box;
 }
+
+/* =========================================
+   MAIN CONTAINER - OUTER CARD
+========================================= */
 
 .modifier-parcours-container {
   position: relative;
@@ -39,37 +48,42 @@
   flex-direction: column;
 
   width: 100%;
-  min-height: calc(100vh - 280px);
-  padding: 36px 48px;
-  box-sizing: border-box;
+
+  padding: 26px 30px 30px;
 
   background: linear-gradient(
-    120deg,
-    rgba(255, 255, 255, 0.85),
-    rgba(231, 224, 245, 0.75)
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(236, 228, 252, 0.84) 55%,
+    rgba(226, 232, 250, 0.82) 100%
   );
 
   border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 22px;
+  border-radius: 20px;
 
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 
   box-shadow:
-    0 10px 30px rgba(124, 58, 237, 0.06),
+    0 8px 30px rgba(65, 48, 110, 0.05),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  box-sizing: border-box;
 }
 
 .modifier-parcours-container::after {
   content: "";
+
   position: absolute;
 
   width: 200px;
   height: 200px;
+
   right: -60px;
   top: -110px;
 
-  background: rgba(167, 139, 250, 0.20);
+  background: rgba(167, 139, 250, 0.16);
+
   filter: blur(40px);
   border-radius: 50%;
 
@@ -87,35 +101,39 @@
 
 .modifier-parcours-heading {
   width: 100%;
-  max-width: 850px;
-  margin: 0 auto 30px;
+  margin-bottom: 38px;
 }
 
 .modifier-parcours-heading h1 {
   margin: 0 0 6px;
 
-  color: #202b43;
-  font-size: 25px;
+  color: #202B43;
+  font-size: 21px;
   font-weight: 750;
-  letter-spacing: -0.5px;
+  letter-spacing: -0.4px;
 }
 
 .modifier-parcours-heading p {
-  margin: 0 0 8px;
+  margin: 0 0 5px;
 
-  color: #716c8b;
-  font-size: 16px;
-  line-height: 1.6;
+  color: #716C8B;
+  font-size: 14px;
+  line-height: 1.5;
 }
+
+/* =========================================
+   BACK TO ADMINISTRATION
+========================================= */
 
 .modifier-parcours-back {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
 
-  color: #51466F;
+  color: #344054;
+
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: none;
 
   transition:
@@ -128,8 +146,14 @@
   transform: translateX(-3px);
 }
 
+.modifier-parcours-back:focus-visible {
+  outline: 2px solid #A78BFA;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
 /* =========================================
-   FORM
+   FORM - INNER CARD
 ========================================= */
 
 .modifier-parcours-form {
@@ -137,20 +161,44 @@
   flex-direction: column;
 
   width: 100%;
-  max-width: 850px;
-  margin: 0 auto;
+  max-width: none;
+
+  margin: 0;
+  padding: 22px 20px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(231, 224, 245, 0.88) 0%,
+    rgba(226, 232, 250, 0.85) 55%,
+    rgba(220, 239, 228, 0.82) 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 12px;
+
+  box-shadow:
+    0 5px 18px rgba(65, 48, 110, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  box-sizing: border-box;
 }
+
+/* =========================================
+   FORM FIELDS
+========================================= */
 
 .modifier-parcours-field {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .modifier-parcours-field label {
-  color: #202b43;
+  padding-left: 7px;
+
+  color: #334155;
   font-size: 14px;
   font-weight: 600;
 }
@@ -158,13 +206,15 @@
 .modifier-parcours-field input,
 .modifier-parcours-field textarea {
   width: 100%;
-  padding: 12px 16px;
 
-  color: #202b43;
-  background: rgba(255, 255, 255, 0.85);
+  padding: 10px 14px;
 
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  border-radius: 10px;
+  color: #243047;
+  background: rgba(255, 255, 255, 0.91);
+
+  border: 1px solid rgba(125, 112, 153, 0.25);
+  border-radius: 3px;
+
   outline: none;
 
   box-shadow:
@@ -182,26 +232,36 @@
     background 0.2s ease;
 }
 
+/* Input */
+
 .modifier-parcours-field input {
-  min-height: 46px;
+  min-height: 42px;
 }
 
+/* Textarea */
+
 .modifier-parcours-field textarea {
-  min-height: 140px;
+  min-height: 105px;
   resize: vertical;
+  line-height: 1.5;
 }
+
+/* Hover */
 
 .modifier-parcours-field input:hover,
 .modifier-parcours-field textarea:hover {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.98);
 }
+
+/* Focus */
 
 .modifier-parcours-field input:focus,
 .modifier-parcours-field textarea:focus {
+  background: #FFFFFF;
   border-color: #A78BFA;
 
   box-shadow:
-    0 0 0 3px rgba(139, 92, 246, 0.12),
+    0 0 0 3px rgba(167, 139, 250, 0.16),
     0 4px 14px rgba(124, 58, 237, 0.06);
 }
 
@@ -214,9 +274,9 @@
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 56px;
 
-  margin-top: 10px;
+  gap: 56px;
+  margin-top: 8px;
 }
 
 .modifier-parcours-submit,
@@ -225,8 +285,9 @@
   align-items: center;
   justify-content: center;
 
-  width: 250px;
-  min-height: 46px;
+  width: 220px;
+  min-height: 43px;
+
   padding: 10px 18px;
 
   border: none;
@@ -234,7 +295,7 @@
 
   font-family: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 650;
 
   cursor: pointer;
 
@@ -266,6 +327,7 @@
   );
 
   box-shadow: 0 7px 18px rgba(124, 58, 237, 0.30);
+
   transform: translateY(-2px);
 }
 
@@ -275,11 +337,13 @@
   color: #6D28D9;
 
   background: rgba(237, 233, 254, 0.85);
+
   border: 1px solid rgba(196, 181, 253, 0.45);
 }
 
 .modifier-parcours-cancel:hover {
   background: rgba(221, 214, 254, 0.95);
+
   transform: translateY(-2px);
 }
 
@@ -301,12 +365,21 @@
 ========================================= */
 
 @media (max-width: 900px) {
+
   .modifier-parcours-main {
-    padding: 32px 24px 48px;
+    padding: 30px 22px 40px;
   }
 
   .modifier-parcours-container {
-    padding: 32px;
+    padding: 24px;
+  }
+
+  .modifier-parcours-heading {
+    margin-bottom: 30px;
+  }
+
+  .modifier-parcours-form {
+    padding: 20px 16px;
   }
 
   .modifier-parcours-actions {
@@ -319,36 +392,43 @@
 ========================================= */
 
 @media (max-width: 640px) {
+
   .modifier-parcours-main {
-    padding: 24px 16px 40px;
+    padding: 22px 16px 32px;
   }
 
   .modifier-parcours-container {
-    justify-content: flex-start;
-    min-height: calc(100vh - 200px);
-    padding: 26px 18px 30px;
+    padding: 20px 16px;
 
-    border-radius: 18px;
+    border-radius: 17px;
   }
 
   .modifier-parcours-heading {
-    margin-bottom: 24px;
+    margin-bottom: 26px;
   }
 
   .modifier-parcours-heading h1 {
     font-size: 19px;
-    line-height: 1.5;
-    text-align: center;
+    line-height: 1.35;
   }
 
   .modifier-parcours-heading p {
     font-size: 13px;
-    text-align: center;
+  }
+
+  .modifier-parcours-back {
+    font-size: 13px;
+  }
+
+  .modifier-parcours-form {
+    padding: 16px 12px;
+
+    border-radius: 12px;
   }
 
   .modifier-parcours-field {
-    gap: 7px;
-    margin-bottom: 16px;
+    gap: 6px;
+    margin-bottom: 12px;
   }
 
   .modifier-parcours-field label {
@@ -356,29 +436,57 @@
   }
 
   .modifier-parcours-field input {
-    min-height: 44px;
+    min-height: 42px;
     padding: 10px 12px;
+
     font-size: 13px;
   }
 
   .modifier-parcours-field textarea {
-    min-height: 105px;
+    min-height: 100px;
     padding: 10px 12px;
+
     font-size: 13px;
   }
 
   .modifier-parcours-actions {
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
 
-    margin-top: 22px;
+    margin-top: 8px;
   }
 
   .modifier-parcours-submit,
   .modifier-parcours-cancel {
     width: 100%;
     max-width: 240px;
-    min-height: 44px;
+
+    min-height: 42px;
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+  .modifier-parcours-container {
+    padding: 18px 12px;
+  }
+
+  .modifier-parcours-form {
+    padding: 14px 10px;
+  }
+
+  .modifier-parcours-actions {
+    gap: 10px;
+  }
+
+  .modifier-parcours-submit,
+  .modifier-parcours-cancel {
+    max-width: 100%;
   }
 }
 
@@ -387,6 +495,7 @@
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   .modifier-parcours-back,
   .modifier-parcours-field input,
   .modifier-parcours-field textarea,
