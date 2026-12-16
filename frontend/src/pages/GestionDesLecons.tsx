@@ -4,6 +4,8 @@ import { ArrowLeft, Plus, Pencil, Trash2 } from 'lucide-react';
 import AdministrationHeader from '../components/AdministrationHeader';
 import Footer from '../components/Footer';
 
+import SupprimerUneLecon from './SupprimerUneLecon';
+
 import './GestionDesLecons.css';
 
 interface Lecon {
@@ -97,31 +99,43 @@ const initialParcours: Parcours[] = [
 
 function GestionDesLecons() {
   const [parcours, setParcours] = useState<Parcours[]>(initialParcours);
+
   const [selectedParcoursId, setSelectedParcoursId] = useState<number>(1);
+
+  // Leçon sélectionnée pour la suppression
+  const [leconASupprimer, setLeconASupprimer] = useState<Lecon | null>(null);
 
   const selectedParcours = parcours.find(
     (item) => item.id === selectedParcoursId
   );
 
-  const handleDelete = (lecon: Lecon) => {
-    const confirmed = window.confirm(
-      `Voulez-vous vraiment supprimer la leçon « ${lecon.title} » ?`
-    );
+  // Ouvrir la fenêtre de confirmation
+  const handleOpenDelete = (lecon: Lecon) => {
+    setLeconASupprimer(lecon);
+  };
 
-    if (!confirmed) return;
-
+  // Confirmer la suppression
+  const handleConfirmDelete = (leconId: number) => {
     setParcours((previousParcours) =>
       previousParcours.map((item) =>
         item.id === selectedParcoursId
           ? {
               ...item,
               lecons: item.lecons.filter(
-                (currentLecon) => currentLecon.id !== lecon.id
+                (lecon) => lecon.id !== leconId
               ),
             }
           : item
       )
     );
+
+    // Fermer la fenêtre après la suppression
+    setLeconASupprimer(null);
+  };
+
+  // Annuler la suppression
+  const handleCancelDelete = () => {
+    setLeconASupprimer(null);
   };
 
   return (
@@ -217,6 +231,7 @@ function GestionDesLecons() {
 
                     <div className="gestion-lecons-card-actions">
 
+                      {/* MODIFIER */}
                       <a
                         href={`/administration/lecons/${lecon.id}/modifier`}
                         className="gestion-lecons-edit"
@@ -226,12 +241,13 @@ function GestionDesLecons() {
                         <Pencil size={18} />
                       </a>
 
+                      {/* SUPPRIMER */}
                       <button
                         type="button"
                         className="gestion-lecons-delete"
                         aria-label={`Supprimer ${lecon.title}`}
                         title="Supprimer"
-                        onClick={() => handleDelete(lecon)}
+                        onClick={() => handleOpenDelete(lecon)}
                       >
                         <Trash2 size={19} />
                       </button>
@@ -255,6 +271,15 @@ function GestionDesLecons() {
       </main>
 
       <Footer />
+
+      {/* MODAL DE SUPPRESSION */}
+      {leconASupprimer && (
+        <SupprimerUneLecon
+          lecon={leconASupprimer}
+          onConfirm={handleConfirmDelete}
+          onCancel={handleCancelDelete}
+        />
+      )}
 
     </div>
   );
