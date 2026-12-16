@@ -3,6 +3,7 @@ import { ArrowLeft, Plus, Pencil, Trash2 } from 'lucide-react';
 
 import AdministrationHeader from '../components/AdministrationHeader';
 import Footer from '../components/Footer';
+import SupprimerUneQuestion from './SupprimerUneQuestion';
 
 import './GestionDesQuestions.css';
 
@@ -51,13 +52,8 @@ const initialParcours: Parcours[] = [
         questions: [
           {
             id: 3,
-            title: 'Quel type de donnée représente le texte ?',
+            title: 'Quel type représente une chaîne de caractères ?',
             type: 'QCM',
-          },
-          {
-            id: 4,
-            title: 'Une variable peut-elle contenir un nombre ?',
-            type: 'Vrai / Faux',
           },
         ],
       },
@@ -66,8 +62,8 @@ const initialParcours: Parcours[] = [
         title: 'Les conditions',
         questions: [
           {
-            id: 5,
-            title: 'Quelle instruction permet de tester une condition ?',
+            id: 4,
+            title: 'À quoi sert une condition if ?',
             type: 'QCM',
           },
         ],
@@ -83,14 +79,9 @@ const initialParcours: Parcours[] = [
         title: 'Introduction au HTML',
         questions: [
           {
-            id: 6,
-            title: 'À quoi sert le HTML ?',
+            id: 5,
+            title: 'Quel élément représente un titre principal en HTML ?',
             type: 'QCM',
-          },
-          {
-            id: 7,
-            title: 'La balise p permet-elle de créer un paragraphe ?',
-            type: 'Vrai / Faux',
           },
         ],
       },
@@ -99,9 +90,9 @@ const initialParcours: Parcours[] = [
         title: 'Les bases du CSS',
         questions: [
           {
-            id: 8,
-            title: 'Quelle propriété permet de modifier la couleur du texte ?',
-            type: 'QCM',
+            id: 6,
+            title: 'Le CSS permet-il de modifier le style d’une page web ?',
+            type: 'Vrai / Faux',
           },
         ],
       },
@@ -116,7 +107,7 @@ const initialParcours: Parcours[] = [
         title: 'Découvrir Git',
         questions: [
           {
-            id: 9,
+            id: 7,
             title: 'À quoi sert Git ?',
             type: 'QCM',
           },
@@ -133,9 +124,9 @@ const initialParcours: Parcours[] = [
         title: 'Introduction à Python',
         questions: [
           {
-            id: 10,
-            title: 'Python est-il un langage de programmation ?',
-            type: 'Vrai / Faux',
+            id: 8,
+            title: 'Quel mot-clé permet de déclarer une fonction en Python ?',
+            type: 'QCM',
           },
         ],
       },
@@ -146,8 +137,14 @@ const initialParcours: Parcours[] = [
 function GestionDesQuestions() {
   const [parcours, setParcours] = useState<Parcours[]>(initialParcours);
 
-  const [selectedParcoursId, setSelectedParcoursId] = useState<number>(1);
-  const [selectedLeconId, setSelectedLeconId] = useState<number>(1);
+  const [selectedParcoursId, setSelectedParcoursId] =
+    useState<number>(1);
+
+  const [selectedLeconId, setSelectedLeconId] =
+    useState<number>(1);
+
+  const [questionASupprimer, setQuestionASupprimer] =
+    useState<Question | null>(null);
 
   const selectedParcours = parcours.find(
     (item) => item.id === selectedParcoursId
@@ -157,25 +154,19 @@ function GestionDesQuestions() {
     (item) => item.id === selectedLeconId
   );
 
-  // Changer de parcours et sélectionner sa première leçon
-  const handleParcoursChange = (parcoursId: number) => {
-    setSelectedParcoursId(parcoursId);
+  const handleParcoursChange = (id: number) => {
+    setSelectedParcoursId(id);
 
     const nouveauParcours = parcours.find(
-      (item) => item.id === parcoursId
+      (item) => item.id === id
     );
 
-    setSelectedLeconId(nouveauParcours?.lecons[0]?.id ?? 0);
+    setSelectedLeconId(
+      nouveauParcours?.lecons[0]?.id ?? 0
+    );
   };
 
-  // Supprimer une question
-  const handleDelete = (question: Question) => {
-    const confirmed = window.confirm(
-      `Voulez-vous vraiment supprimer la question « ${question.title} » ?`
-    );
-
-    if (!confirmed) return;
-
+  const handleDelete = (questionId: number) => {
     setParcours((previousParcours) =>
       previousParcours.map((item) =>
         item.id === selectedParcoursId
@@ -186,8 +177,7 @@ function GestionDesQuestions() {
                   ? {
                       ...lecon,
                       questions: lecon.questions.filter(
-                        (currentQuestion) =>
-                          currentQuestion.id !== question.id
+                        (question) => question.id !== questionId
                       ),
                     }
                   : lecon
@@ -196,6 +186,8 @@ function GestionDesQuestions() {
           : item
       )
     );
+
+    setQuestionASupprimer(null);
   };
 
   return (
@@ -230,13 +222,12 @@ function GestionDesQuestions() {
           {/* QUESTIONS SECTION */}
           <section className="gestion-questions-section">
 
-            {/* SECTION HEADER */}
             <div className="gestion-questions-section-header">
 
               <h2>Questions</h2>
 
               <a
-                href={`/administration/questions/ajouter?lecon=${selectedLeconId}`}
+                href={`/administration/questions/ajouter?parcours=${selectedParcoursId}&lecon=${selectedLeconId}`}
                 className="gestion-questions-add-button"
               >
                 <Plus size={17} />
@@ -281,7 +272,7 @@ function GestionDesQuestions() {
                 onChange={(event) =>
                   setSelectedLeconId(Number(event.target.value))
                 }
-                disabled={!selectedParcours || selectedParcours.lecons.length === 0}
+                disabled={!selectedParcours?.lecons.length}
               >
                 {selectedParcours?.lecons.map((lecon) => (
                   <option key={lecon.id} value={lecon.id}>
@@ -318,23 +309,23 @@ function GestionDesQuestions() {
 
                     <div className="gestion-questions-card-actions">
 
-                      {/* MODIFIER */}
                       <a
                         href={`/administration/questions/${question.id}/modifier`}
                         className="gestion-questions-edit"
-                        aria-label={`Modifier la question ${question.title}`}
+                        aria-label={`Modifier ${question.title}`}
                         title="Modifier"
                       >
                         <Pencil size={18} />
                       </a>
 
-                      {/* SUPPRIMER */}
                       <button
                         type="button"
                         className="gestion-questions-delete"
-                        aria-label={`Supprimer la question ${question.title}`}
+                        aria-label={`Supprimer ${question.title}`}
                         title="Supprimer"
-                        onClick={() => handleDelete(question)}
+                        onClick={() =>
+                          setQuestionASupprimer(question)
+                        }
                       >
                         <Trash2 size={19} />
                       </button>
@@ -358,6 +349,18 @@ function GestionDesQuestions() {
       </main>
 
       <Footer />
+
+      {/* DELETE QUESTION MODAL */}
+      {questionASupprimer && (
+        <SupprimerUneQuestion
+          question={{
+            id: questionASupprimer.id,
+            enonce: questionASupprimer.title,
+          }}
+          onConfirm={handleDelete}
+          onCancel={() => setQuestionASupprimer(null)}
+        />
+      )}
 
     </div>
   );
