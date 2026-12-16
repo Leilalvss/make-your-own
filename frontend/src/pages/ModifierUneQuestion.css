@@ -1,0 +1,35 @@
+
+/* =========================================
+   MODIFIER UNE QUESTION
+   Reuse AjouterUneQuestion styles
+========================================= */
+
+@import './AjouterUneQuestion.css';
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.ajouter-question-heading h1 {
+  color: #243047;
+}
+
+/* =========================================
+   SAVE BUTTON
+========================================= */
+
+.ajouter-question-save {
+  min-width: 230px;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 640px) {
+  .ajouter-question-save,
+  .ajouter-question-cancel {
+    width: 100%;
+    max-width: 240px;
+  }
+}
