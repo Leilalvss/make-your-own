@@ -1,0 +1,607 @@
+/* =========================================
+   PAGE
+========================================= */
+
+.gestion-questions-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  color: #243047;
+  font-family: Arial, sans-serif;
+
+  background: linear-gradient(
+    120deg,
+    #F4F0FF 0%,
+    #F8FAFF 60%,
+    #EAF7F1 100%
+  );
+}
+
+/* =========================================
+   MAIN
+========================================= */
+
+.gestion-questions-main {
+  width: 100%;
+  flex: 1;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 36px 24px 48px;
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   OUTER CARD
+========================================= */
+
+.gestion-questions-container {
+  width: 100%;
+  max-width: 1180px;
+
+  padding: 36px 48px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(236, 228, 252, 0.84) 55%,
+    rgba(226, 232, 250, 0.82) 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 8px 30px rgba(65, 48, 110, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   PAGE HEADING
+========================================= */
+
+.gestion-questions-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.gestion-questions-heading h1 {
+  margin: 0;
+
+  color: #243047;
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.gestion-questions-heading p {
+  margin: 0;
+
+  color: #737D90;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.gestion-questions-back {
+  width: fit-content;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-top: 2px;
+
+  color: #4B5870;
+  font-size: 14px;
+  font-weight: 500;
+
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.gestion-questions-back:hover {
+  color: #8B5CF6;
+  transform: translateX(-3px);
+}
+
+/* =========================================
+   INNER CARD - QUESTIONS SECTION
+========================================= */
+
+.gestion-questions-section {
+  width: 100%;
+
+  padding: 26px 28px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(231, 224, 245, 0.88) 0%,
+    rgba(226, 232, 250, 0.85) 55%,
+    rgba(220, 239, 228, 0.82) 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+
+  box-shadow:
+    0 5px 18px rgba(65, 48, 110, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   SECTION HEADER
+========================================= */
+
+.gestion-questions-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.gestion-questions-section-header h2 {
+  margin: 0;
+
+  color: #243047;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+/* =========================================
+   ADD BUTTON
+========================================= */
+
+.gestion-questions-add-button {
+  min-height: 42px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 10px 18px;
+
+  color: #30254B;
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  background: linear-gradient(
+    135deg,
+    #D7C2FF 0%,
+    #C8AEFA 100%
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 11px;
+
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.10);
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.gestion-questions-add-button:hover {
+  background: linear-gradient(
+    135deg,
+    #CDB3FF 0%,
+    #B99AF3 100%
+  );
+
+  transform: translateY(-2px);
+
+  box-shadow: 0 7px 17px rgba(139, 92, 246, 0.18);
+}
+
+/* =========================================
+   FILTERS
+========================================= */
+
+.gestion-questions-filter {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.gestion-questions-filter label {
+  color: #34415B;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gestion-questions-filter select {
+  width: 100%;
+  min-height: 44px;
+
+  padding: 10px 14px;
+
+  color: #34415B;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+
+  background: rgba(255, 255, 255, 0.88);
+
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-radius: 9px;
+
+  outline: none;
+  cursor: pointer;
+
+  box-sizing: border-box;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.gestion-questions-filter select:focus {
+  background: #FFFFFF;
+  border-color: rgba(139, 92, 246, 0.55);
+
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+.gestion-questions-filter select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   QUESTIONS LIST
+========================================= */
+
+.gestion-questions-list {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* =========================================
+   QUESTION CARD
+========================================= */
+
+.gestion-questions-card {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 15px 18px;
+
+  background: rgba(255, 255, 255, 0.28);
+
+  border: 1px solid rgba(118, 110, 145, 0.32);
+  border-radius: 9px;
+
+  box-sizing: border-box;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.gestion-questions-card:hover {
+  background: rgba(255, 255, 255, 0.52);
+
+  border-color: rgba(139, 92, 246, 0.35);
+
+  box-shadow: 0 4px 14px rgba(65, 48, 110, 0.05);
+}
+
+/* =========================================
+   QUESTION INFO
+========================================= */
+
+.gestion-questions-card-info {
+  min-width: 0;
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.gestion-questions-number {
+  color: #827B98;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.gestion-questions-card-info h3 {
+  margin: 0;
+
+  color: #343047;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+.gestion-questions-card-info p {
+  margin: 0;
+
+  color: #827B98;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* =========================================
+   QUESTION ACTIONS
+========================================= */
+
+.gestion-questions-card-actions {
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.gestion-questions-edit,
+.gestion-questions-delete {
+  width: 30px;
+  height: 34px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 0;
+
+  background: transparent;
+  border: none;
+
+  cursor: pointer;
+
+  transition:
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Modifier */
+
+.gestion-questions-edit {
+  color: #77718A;
+  text-decoration: none;
+}
+
+.gestion-questions-edit:hover {
+  color: #7C3AED;
+  transform: translateY(-2px);
+}
+
+/* Supprimer */
+
+.gestion-questions-delete {
+  color: #DC5260;
+}
+
+.gestion-questions-delete:hover {
+  color: #B91C1C;
+  transform: translateY(-2px);
+}
+
+.gestion-questions-edit:focus-visible,
+.gestion-questions-delete:focus-visible {
+  outline: 3px solid #C4B5FD;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.gestion-questions-empty {
+  width: 100%;
+
+  margin: 0;
+  padding: 28px 20px;
+
+  color: #827B98;
+  font-size: 14px;
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.35);
+
+  border: 1px dashed rgba(118, 110, 145, 0.35);
+  border-radius: 10px;
+
+  box-sizing: border-box;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 900px) {
+  .gestion-questions-main {
+    padding: 30px 22px 40px;
+  }
+
+  .gestion-questions-container {
+    padding: 28px 24px;
+  }
+
+  .gestion-questions-section {
+    padding: 22px 20px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 640px) {
+  .gestion-questions-main {
+    padding: 22px 16px 32px;
+  }
+
+  .gestion-questions-container {
+    padding: 20px 14px;
+
+    gap: 18px;
+    border-radius: 18px;
+  }
+
+  .gestion-questions-heading h1 {
+    font-size: 21px;
+  }
+
+  .gestion-questions-heading p {
+    font-size: 13px;
+  }
+
+  .gestion-questions-back {
+    font-size: 13px;
+  }
+
+  .gestion-questions-section {
+    padding: 18px 12px;
+
+    gap: 15px;
+    border-radius: 12px;
+  }
+
+  .gestion-questions-section-header {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .gestion-questions-section-header h2 {
+    font-size: 17px;
+  }
+
+  .gestion-questions-add-button {
+    min-height: 38px;
+    padding: 8px 11px;
+
+    gap: 5px;
+    font-size: 12px;
+  }
+
+  .gestion-questions-filter label {
+    font-size: 13px;
+  }
+
+  .gestion-questions-filter select {
+    min-height: 42px;
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+
+  .gestion-questions-list {
+    gap: 12px;
+  }
+
+  .gestion-questions-card {
+    align-items: flex-start;
+    gap: 8px;
+
+    padding: 12px 10px;
+  }
+
+  .gestion-questions-card-info h3 {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .gestion-questions-number,
+  .gestion-questions-card-info p {
+    font-size: 12px;
+  }
+
+  .gestion-questions-card-actions {
+    gap: 3px;
+  }
+
+  .gestion-questions-edit,
+  .gestion-questions-delete {
+    width: 27px;
+    height: 30px;
+  }
+
+  .gestion-questions-edit svg,
+  .gestion-questions-delete svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .gestion-questions-main {
+    padding: 18px 12px 26px;
+  }
+
+  .gestion-questions-container {
+    padding: 18px 12px;
+  }
+
+  .gestion-questions-heading h1 {
+    font-size: 19px;
+  }
+
+  .gestion-questions-section {
+    padding: 15px 10px;
+  }
+
+  .gestion-questions-section-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .gestion-questions-add-button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .gestion-questions-card {
+    padding: 11px 8px;
+  }
+
+  .gestion-questions-card-actions {
+    gap: 0;
+  }
+}
