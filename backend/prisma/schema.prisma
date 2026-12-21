@@ -27,6 +27,7 @@ model User {
   questionProgress QuestionProgress[]
   results          Result[]
   xpTransactions   XPTransaction[]
+  sessions         Session[]
 }
 
 enum Difficulty {
@@ -172,4 +173,17 @@ model XPTransaction {
   user User @relation(fields: [userId], references: [id])
 
   @@unique([userId, reason, sourceId])
+}
+
+model Session {
+  id        String    @id @default(uuid())
+  userId    Int
+  createdAt DateTime  @default(now())
+  expiresAt DateTime
+  revokedAt DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
 }
