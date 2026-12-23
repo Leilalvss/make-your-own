@@ -1,0 +1,381 @@
+/* =========================================
+   A Propos Page - General
+========================================= */
+
+.apropos-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  background: linear-gradient(
+    120deg,
+    #F4F0FF 0%,
+    #F8FAFF 60%,
+    #EAF7F1 100%
+  );
+}
+
+/* =========================================
+   Main Layout
+========================================= */
+
+.apropos-main {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 36px 24px 48px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+
+  flex: 1;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   Zone 2 - Presentation
+========================================= */
+
+.apropos-presentation {
+  min-height: 210px;
+  padding: 30px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.94),
+    rgba(231, 224, 245, 0.78),
+    rgba(220, 230, 241, 0.72)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 12px 30px rgba(67, 56, 120, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  box-sizing: border-box;
+}
+
+.apropos-presentation h1 {
+  max-width: 900px;
+  margin: 0;
+
+  color: #202B43;
+  font-size: 24px;
+  font-weight: 750;
+  line-height: 1.55;
+  text-align: center;
+}
+
+/* =========================================
+   Zone 3 - Platform Features
+========================================= */
+
+.apropos-features {
+  min-height: 390px;
+  padding: 34px 30px 38px;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255, 255, 255, 0.94),
+    rgba(231, 224, 245, 0.75),
+    rgba(220, 239, 228, 0.72)
+  );
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 20px;
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow:
+    0 12px 30px rgba(67, 56, 120, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  box-sizing: border-box;
+}
+
+.apropos-features-content h2 {
+  margin: 0 0 12px;
+
+  color: #202B43;
+  font-size: 21px;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.apropos-features-description {
+  max-width: 900px;
+  margin: 0 0 28px;
+
+  color: #716C8B;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   Feature Cards - Grid
+========================================= */
+
+.apropos-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* =========================================
+   Individual Feature Card
+========================================= */
+
+.apropos-feature-card {
+  min-height: 140px;
+  padding: 24px 22px;
+
+  display: flex;
+  align-items: center;
+  gap: 18px;
+
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 14px;
+
+  box-shadow:
+    0 5px 14px rgba(67, 56, 120, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  box-sizing: border-box;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.apropos-feature-card:hover {
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 9px 20px rgba(67, 56, 120, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* =========================================
+   Feature Card Colors
+========================================= */
+
+.apropos-feature-lavender {
+  background: linear-gradient(
+    135deg,
+    #ECE4FC,
+    #DED1F8
+  );
+}
+
+.apropos-feature-blue {
+  background: linear-gradient(
+    135deg,
+    #DFEFFA,
+    #D2E6F5
+  );
+}
+
+.apropos-feature-peach {
+  background: linear-gradient(
+    135deg,
+    #FCEBDD,
+    #F7DFD0
+  );
+}
+
+.apropos-feature-mint {
+  background: linear-gradient(
+    135deg,
+    #E1F4E9,
+    #D2ECDD
+  );
+}
+
+/* =========================================
+   Feature Icon
+========================================= */
+
+.apropos-feature-icon {
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #6D5A9B;
+
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 12px;
+}
+
+/* =========================================
+   Feature Text
+========================================= */
+
+.apropos-feature-text {
+  min-width: 0;
+}
+
+.apropos-feature-text h3 {
+  margin: 0 0 7px;
+
+  color: #30304D;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.apropos-feature-text p {
+  margin: 0;
+
+  color: #716C8B;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   Tablet - max-width: 900px
+========================================= */
+
+@media (max-width: 900px) {
+  .apropos-main {
+    padding: 30px 22px 40px;
+  }
+
+  .apropos-presentation {
+    padding: 26px;
+  }
+
+  .apropos-presentation h1 {
+    font-size: 22px;
+  }
+
+  .apropos-features {
+    min-height: 370px;
+    padding: 28px 24px;
+  }
+
+  .apropos-feature-card {
+    min-height: 130px;
+    padding: 20px 18px;
+  }
+
+  .apropos-feature-text h3 {
+    font-size: 15px;
+  }
+
+  .apropos-feature-text p {
+    font-size: 13px;
+  }
+}
+
+/* =========================================
+   Mobile - max-width: 640px
+========================================= */
+
+@media (max-width: 640px) {
+  .apropos-main {
+    padding: 22px 16px 32px;
+    gap: 20px;
+  }
+
+  .apropos-presentation {
+    min-height: 180px;
+    padding: 24px 18px;
+    border-radius: 17px;
+  }
+
+  .apropos-presentation h1 {
+    font-size: 19px;
+    line-height: 1.5;
+  }
+
+  .apropos-features {
+    min-height: auto;
+    padding: 24px 16px;
+    border-radius: 17px;
+  }
+
+  .apropos-features-content h2 {
+    font-size: 19px;
+  }
+
+  .apropos-features-description {
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .apropos-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .apropos-feature-card {
+    min-height: 120px;
+    padding: 16px 14px;
+
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .apropos-feature-icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .apropos-feature-text h3 {
+    font-size: 14px;
+  }
+
+  .apropos-feature-text p {
+    font-size: 12px;
+  }
+}
+
+/* =========================================
+   Small Mobile - max-width: 380px
+========================================= */
+
+@media (max-width: 380px) {
+  .apropos-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .apropos-feature-card {
+    min-height: 100px;
+    padding: 16px;
+
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* =========================================
+   Reduced Motion
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .apropos-feature-card {
+    transition: none;
+  }
+
+  .apropos-feature-card:hover {
+    transform: none;
+  }
+}
